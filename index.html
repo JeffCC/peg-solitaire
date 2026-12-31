@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>孔明棋</title>
-<meta name="description" content="點一下珠子就會自動跳過去。附初級練習，從三顆直線、2×3 方塊開始，學會把大棋盤切成小塊來解。">
+<title>孔明棋 Peg Solitaire</title>
+<meta name="description" content="點一下珠子就會自動跳過去。附初級練習，從三顆直線、2×3 方塊開始，學會把大棋盤切成小塊來解。Tap a marble and it jumps by itself. Includes beginner lessons.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="孔明棋">
-<meta property="og:description" content="點一下珠子就會自動跳過去，最後只留一顆在正中央。附初級練習，學會把大棋盤切成小塊來解。">
+<meta property="og:title" content="孔明棋 Peg Solitaire">
+<meta property="og:description" content="點一下珠子就會自動跳過去，最後只留一顆在正中央。附初級練習，學會把大棋盤切成小塊來解。Tap a marble to jump, and leave just one in the centre.">
 <meta property="og:url" content="https://jeffcc.github.io/peg-solitaire/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
@@ -84,50 +84,58 @@ h3{font-size:18px;margin:20px 0 6px}
 </style>
 </head>
 <body>
-<header><h1>孔明棋</h1><p>點一顆珠子，它會跳過隔壁那顆，落進空洞，被跳過的就離場。最後只留一顆在正中央。</p></header>
+<header><h1 data-en="Peg Solitaire">孔明棋</h1><p data-en="Tap a marble. It jumps over its neighbour into an empty hole, and the marble it jumped leaves the board. Finish with just one, in the centre.">點一顆珠子，它會跳過隔壁那顆，落進空洞，被跳過的就離場。最後只留一顆在正中央。</p></header>
 <main class="play">
   <div>
     <div id="mainBoard"></div>
-    <div class="tools" role="group" aria-label="棋步控制">
-      <button class="ic" id="first" aria-label="退回開局" title="退回開局">⏮</button><button id="undo">上一步</button><button id="redo">下一步</button><button class="ic" id="last" aria-label="前進到最後一步" title="前進到最後一步">⏭</button><button id="replay">▶ 重播</button><button id="new">新遊戲</button>
+    <div class="tools" role="group" aria-label="棋步控制" data-en-label="Move controls">
+      <button class="ic" id="first" aria-label="退回開局" title="退回開局" data-en-label="Back to the start">⏮</button><button id="undo" data-en="Undo">上一步</button><button id="redo" data-en="Redo">下一步</button><button class="ic" id="last" aria-label="前進到最後一步" title="前進到最後一步" data-en-label="Go to the last move">⏭</button><button id="replay">▶ 重播</button><button id="new" data-en="New game">新遊戲</button>
     </div>
   </div>
   <div>
     <p class="status" id="status" role="status"></p>
-    <h3>移動紀錄</h3>
+    <h3 data-en="Moves">移動紀錄</h3>
     <ol id="moves"></ol>
   </div>
 </main>
-<section class="log"><div><h2>過關紀錄</h2><p id="best"></p><ul id="recs"></ul></div></section>
+<section class="log"><div><h2 data-en="Solved games">過關紀錄</h2><p id="best"></p><ul id="recs"></ul></div></section>
 
-<button id="corner" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 2 3" aria-hidden="true"><g fill="#1d3f9e"><circle cx=".5" cy=".5" r=".4"/><circle cx="1.5" cy=".5" r=".4"/><circle cx=".5" cy="1.5" r=".4"/><circle cx="1.5" cy="1.5" r=".4"/><circle cx=".5" cy="2.5" r=".4"/><circle cx="1.5" cy="2.5" r=".4"/></g></svg>初級練習</button>
-<aside id="panel" aria-label="初級練習" hidden>
-  <div class="top"><h2 id="ltitle"></h2><button id="close">← 回主棋盤</button></div>
-  <div id="tabs" role="group" aria-label="選擇課程"></div>
+<button id="corner" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 2 3" aria-hidden="true"><g fill="#1d3f9e"><circle cx=".5" cy=".5" r=".4"/><circle cx="1.5" cy=".5" r=".4"/><circle cx=".5" cy="1.5" r=".4"/><circle cx="1.5" cy="1.5" r=".4"/><circle cx=".5" cy="2.5" r=".4"/><circle cx="1.5" cy="2.5" r=".4"/></g></svg><span data-en="Beginner lessons">初級練習</span></button>
+<aside id="panel" aria-label="初級練習" data-en-label="Beginner lessons" hidden>
+  <div class="top"><h2 id="ltitle"></h2><button id="close" data-en="← Back">← 回主棋盤</button></div>
+  <div id="tabs" role="group" aria-label="選擇課程" data-en-label="Choose a lesson"></div>
   <p id="lgoal"></p>
   <div id="lesson"></div>
   <p class="status" id="lstatus" role="status"></p>
-  <div id="guide" hidden><div class="tools"><button id="step">示範一步</button><button id="chunk">示範這一塊</button></div><ol id="mods"></ol></div>
-  <div class="tools"><button id="lundo">上一步</button><button id="lhint">提示</button><button id="lreset">重來</button><button id="lnext" class="main" hidden></button></div>
-  <details id="think"><summary>想一想，怎麼切小塊？</summary><ol id="lthink"></ol></details>
+  <div id="guide" hidden><div class="tools"><button id="step" data-en="Show one move">示範一步</button><button id="chunk" data-en="Show this chunk">示範這一塊</button></div><ol id="mods"></ol></div>
+  <div class="tools"><button id="lundo" data-en="Undo">上一步</button><button id="lhint" data-en="Hint">提示</button><button id="lreset" data-en="Start over">重來</button><button id="lnext" class="main" hidden></button></div>
+  <details id="think"><summary data-en="Think: how can you split it up?">想一想，怎麼切小塊？</summary><ol id="lthink"></ol></details>
 </aside>
 <script src="core.js"></script>
 <script>
 {
 const K = globalThis.PegSolitaire, $ = id => document.getElementById(id), KEY = 'peg-solitaire-v1', LV = K.LEVELS;
+// 中文語系看中文，其他語系看英文；網址加 ?lang=en 或 ?lang=zh 可以指定
+const zh = /^zh/i.test(new URLSearchParams(location.search).get('lang') || navigator.language || ''), tr = (c, e) => zh ? c : e;
+const many = n => n === 1 ? '1 marble' : `${n} marbles`;
+if (!zh) {
+  document.documentElement.lang = 'en'; document.title = 'Peg Solitaire';
+  document.querySelectorAll('[data-en]').forEach(q => q.textContent = q.dataset.en);
+  document.querySelectorAll('[data-en-label]').forEach(q => { q.setAttribute('aria-label', q.dataset.enLabel); if (q.title) q.title = q.dataset.enLabel; });
+}
 const COLORS = ['#ff9db5', '#8fd0ff', '#8fe0a4', '#ffd452', '#c9a8ff', '#fff1d6'];
-const MODS = [['直線三顆', 1], ['直線三顆', 1], ['2×3 方塊', 3], ['2×3 方塊', 3], ['2×3 方塊，座位要先讓', 3], ['收尾八顆', 4]], IDS = ['l1', 'l2', 'l3', 'l4', 'l5'];
+const MODS = [[tr('直線三顆', 'Line of three'), 1], [tr('直線三顆', 'Line of three'), 1], [tr('2×3 方塊', '2×3 block'), 3], [tr('2×3 方塊', '2×3 block'), 3], [tr('2×3 方塊，座位要先讓', '2×3 block, free a hole first'), 3], [tr('收尾八顆', 'Last eight'), 4]], IDS = ['l1', 'l2', 'l3', 'l4', 'l5'];
 const LESSONS = {
-  l1: { tab: '1 直線', title: '第 1 課 直線三顆', goal: '清掉直線上的三顆藍珠，紅色小幫手要回到原位。',
-    think: ['紅色小幫手先跳過直線的頭，落到另一邊。', '直線的尾巴往前跳，補到頭的位置。', '小幫手再跳回家。三步清掉三顆！'] },
-  l2: { tab: '2 切兩條', title: '第 2 課 2×3 切成兩條', goal: '六顆看起來很多？切成粉紅、天藍兩條直線，一次只清一條。',
-    think: ['先清靠近空洞的粉紅線。它的小幫手，就是隔壁天藍線的頭。', '粉紅線清完，盤面就變成第 1 課了。', '再請紅色小幫手清掉天藍線。大問題＝兩個小問題。'] },
-  l3: { tab: '3 變直線', title: '第 3 課 2×3 變成直線', goal: '同樣是 2×3，這次旁邊有一排空位。想辦法把它變成你會的「直線三顆」。',
-    think: ['最外面三顆，各自往空位跳一次。六顆就變成一條直線。', '直線三顆，第 1 課學過了。', '紅色小幫手出動，三步清完再回家。'] },
-  l4: { tab: '4 收尾', title: '第 4 課 收尾八顆', goal: '大棋盤清掉五塊之後，就剩這八顆。讓最後一顆停在正中央。',
-    think: ['從最後一步倒著想：誰能一跳就落進正中央？', '答案是中央往下數第二顆。所以那個位置要留到最後才動。', '其他珠子的工作，是互相清掉，最後在它和中央之間留下一顆。'] },
-  l5: { tab: '5 大棋盤', title: '第 5 課 大棋盤切六塊', goal: '照顏色從第 1 塊清到第 6 塊，就一定解得開。每一塊你都學過了。',
-    think: ['32 顆太多，切成六塊：兩條直線、三個 2×3，再加收尾八顆。', '清完一塊，其他珠子的位置完全不變，所以一次只要想一塊。', '第 5 塊旁邊的座位有珠子，跳一顆、讓一次位，就能清完。'] }
+  l1: { tab: tr('1 直線', '1 Line'), title: tr('第 1 課 直線三顆', 'Lesson 1: Line of three'), goal: tr('清掉直線上的三顆藍珠，紅色小幫手要回到原位。', 'Clear the three blue marbles in the line. The red helper must end up back where it started.'),
+    think: [tr('紅色小幫手先跳過直線的頭，落到另一邊。', 'First the red helper jumps over the head of the line and lands on the other side.'), tr('直線的尾巴往前跳，補到頭的位置。', 'The tail of the line jumps forward to where the head was.'), tr('小幫手再跳回家。三步清掉三顆！', 'The helper jumps back home. Three moves, three marbles gone!')] },
+  l2: { tab: tr('2 切兩條', '2 Split'), title: tr('第 2 課 2×3 切成兩條', 'Lesson 2: Split a 2×3 into two lines'), goal: tr('六顆看起來很多？切成粉紅、天藍兩條直線，一次只清一條。', 'Do six look like a lot? Split them into a pink line and a blue line, and clear one line at a time.'),
+    think: [tr('先清靠近空洞的粉紅線。它的小幫手，就是隔壁天藍線的頭。', 'Start with the pink line, next to the empty holes. Its helper is the head of the blue line beside it.'), tr('粉紅線清完，盤面就變成第 1 課了。', 'Once the pink line is gone, you are back in Lesson 1.'), tr('再請紅色小幫手清掉天藍線。大問題＝兩個小問題。', 'Now the red helper clears the blue line. One big problem = two small ones.')] },
+  l3: { tab: tr('3 變直線', '3 Turn'), title: tr('第 3 課 2×3 變成直線', 'Lesson 3: Turn a 2×3 into a line'), goal: tr('同樣是 2×3，這次旁邊有一排空位。想辦法把它變成你會的「直線三顆」。', 'Another 2×3, this time with a column of empty holes beside it. Turn it into the line of three you already know.'),
+    think: [tr('最外面三顆，各自往空位跳一次。六顆就變成一條直線。', 'Each of the three outer marbles jumps once towards the empty holes. Six marbles become one line.'), tr('直線三顆，第 1 課學過了。', 'You learned the line of three in Lesson 1.'), tr('紅色小幫手出動，三步清完再回家。', 'Send in the red helper: three moves, and it is home again.')] },
+  l4: { tab: tr('4 收尾', '4 Finish'), title: tr('第 4 課 收尾八顆', 'Lesson 4: The last eight'), goal: tr('大棋盤清掉五塊之後，就剩這八顆。讓最後一顆停在正中央。', 'After five chunks are cleared from the big board, these eight are left. Finish with the last one in the centre.'),
+    think: [tr('從最後一步倒著想：誰能一跳就落進正中央？', 'Think backwards from the last move: which marble could jump straight into the centre?'), tr('答案是中央往下數第二顆。所以那個位置要留到最後才動。', 'The one two holes below the centre. So save that spot for the very end.'), tr('其他珠子的工作，是互相清掉，最後在它和中央之間留下一顆。', 'The other marbles clear each other, leaving just one between it and the centre.')] },
+  l5: { tab: tr('5 大棋盤', '5 Board'), title: tr('第 5 課 大棋盤切六塊', 'Lesson 5: Six chunks'), goal: tr('照顏色從第 1 塊清到第 6 塊，就一定解得開。每一塊你都學過了。', 'Clear the colours in order, from chunk 1 to chunk 6, and you will solve it. You already know every chunk.'),
+    think: [tr('32 顆太多，切成六塊：兩條直線、三個 2×3，再加收尾八顆。', '32 is too many, so split it into six chunks: two lines, three 2×3 blocks and the last eight.'), tr('清完一塊，其他珠子的位置完全不變，所以一次只要想一塊。', 'Clearing a chunk leaves every other hole just as it was, so you only think about one chunk at a time.'), tr('第 5 塊旁邊的座位有珠子，跳一顆、讓一次位，就能清完。', 'Chunk 5 has marbles in the holes it needs. Jump one, free a hole, and repeat until it is clear.')] }
 };
 // 每一局：m 棋步、p 目前走到第幾步、h 提示或示範次數、done 已記錄
 const fresh = () => ({ m: [], p: 0, h: 0, done: false });
@@ -163,7 +171,7 @@ function mount(el, id, onPick) {
   const xy = i => pos(i).map(v => v.toFixed(3));
   el.className = 'board ' + (round ? 'round' : 'plank');
   const helper = round ? 0 : L.start[L.home];
-  el.innerHTML = `<svg viewBox="${box}" role="group" aria-label="棋盤"><defs>
+  el.innerHTML = `<svg viewBox="${box}" role="group" aria-label="${tr('棋盤', 'Board')}"><defs>
     <radialGradient id="b${n}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#8fb6ff"/><stop offset=".28" stop-color="#2f5fd0"/><stop offset=".7" stop-color="#122f86"/><stop offset="1" stop-color="#071541"/></radialGradient>
     <radialGradient id="r${n}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".28" stop-color="#e0303a"/><stop offset=".7" stop-color="#9c0f22"/><stop offset="1" stop-color="#4d0410"/></radialGradient>
     <radialGradient id="h${n}" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#8a5526"/><stop offset="1" stop-color="#43230b"/></radialGradient></defs>
@@ -195,7 +203,7 @@ function mount(el, id, onPick) {
       q.classList.toggle('out', i < 0); q.classList.toggle('up', i >= 0 && i === sel);
       q.style.transform = `translate(${x}px,${y}px)${i < 0 ? ` scale(${round ? 1 : .8})` : ''}`;
     });
-    holes.forEach((h, i) => h.setAttribute('aria-label', `${L.name(i)} ${b[i] ? b[i] === helper ? '小幫手' : '珠子' : '空洞'}${lands.includes(i) ? '，可以落在這裡' : ''}`));
+    holes.forEach((h, i) => h.setAttribute('aria-label', `${L.name(i)} ${b[i] ? b[i] === helper ? tr('小幫手', 'helper') : tr('珠子', 'marble') : tr('空洞', 'empty')}${lands.includes(i) ? tr('，可以落在這裡', ', can land here') : ''}`));
     el.querySelector('.marks').innerHTML = lands.map(i => `<circle class="land" r=".2" cx="${xy(i)[0]}" cy="${xy(i)[1]}"/>`).join('');
     el.querySelector('.tiles').style.display = tiles ? '' : 'none';
   } };
@@ -223,8 +231,8 @@ function tap(id, i) {
   else {
     const js = K.legal(L, b, i), again = u.sel === i; clear(u);
     if (js.length === 1) move(id, i, js[0].t);
-    else if (js.length && !again) { u.sel = i; u.lands = js.map(j => j.t); u.note = `這顆有 ${js.length} 個方向可以跳，點一個白點決定落點。`; }
-    else if (!js.length) u.note = K.count(b) === 1 ? '' : '這顆現在不能跳。隔壁要有珠子，再過去要是空洞。';
+    else if (js.length && !again) { u.sel = i; u.lands = js.map(j => j.t); u.note = tr(`這顆有 ${js.length} 個方向可以跳，點一個白點決定落點。`, `This marble can jump ${js.length} ways. Tap a white dot to choose where it lands.`); }
+    else if (!js.length) u.note = K.count(b) === 1 ? '' : tr('這顆現在不能跳。隔壁要有珠子，再過去要是空洞。', 'This marble cannot jump now. It needs a marble next to it and an empty hole just beyond.');
   }
   store(); render();
 }
@@ -238,7 +246,7 @@ function meet() { const g = S.G.l5; for (let p = g.p; p >= 0; p--) if (onRoute(K
 function ready() { // 不在路線上時，先問一次再退回分岔點
   if (onRoute(board('l5')) >= 0) return true;
   const p = meet(); clear(ui.lesson);
-  if (!asking) { asking = true; ui.lesson.note = `你走的是自己的路線。要看示範，得先退回第 ${p} 步。再按一次就退回。`; render(); return false; }
+  if (!asking) { asking = true; ui.lesson.note = tr(`你走的是自己的路線。要看示範，得先退回第 ${p} 步。再按一次就退回。`, `You are on your own route. The demo has to go back to move ${p} first. Press again to go back.`); render(); return false; }
   seek('l5', p); return false;
 }
 function showStep() {
@@ -251,13 +259,13 @@ function render() {
   const L = LV.main, g = S.G.main, b = board('main'), n = K.count(b), u = ui.main, win = n === 1;
   mainBoard.draw(u.sel, u.lands, false);
   $('status').className = 'status' + (win ? ' win' : '');
-  $('status').textContent = win ? (K.won(L, b) ? '完美過關！最後一顆停在正中央。' : '只剩一顆，過關！下次挑戰停在正中央。') :
-    u.note || (K.stuck(L, b) ? `沒有珠子能跳了，還剩 ${n} 顆。按「上一步」換個走法，或開新遊戲。` : `剩 ${n} 顆，已走 ${g.p} 步。進度會自動存檔。`);
+  $('status').textContent = win ? (K.won(L, b) ? tr('完美過關！最後一顆停在正中央。', 'Perfect! The last marble is in the centre.') : tr('只剩一顆，過關！下次挑戰停在正中央。', 'Just one left, solved! Next time, try to finish in the centre.')) :
+    u.note || (K.stuck(L, b) ? tr(`沒有珠子能跳了，還剩 ${n} 顆。按「上一步」換個走法，或開新遊戲。`, `No more jumps, ${n} marbles left. Press Undo to try another way, or start a new game.`) : tr(`剩 ${n} 顆，已走 ${g.p} 步。進度會自動存檔。`, `${many(n)} left, ${g.p} ${g.p === 1 ? "move" : "moves"} made. Your game is saved automatically.`));
   $('first').disabled = $('undo').disabled = !g.p; $('last').disabled = $('redo').disabled = g.p === g.m.length;
   $('new').disabled = !g.m.length;
-  $('replay').disabled = !g.m.length; $('replay').textContent = rerun ? '⏹ 停止' : '▶ 重播';
-  $('moves').innerHTML = g.p ? g.m.slice(0, g.p).map(([f, t], i) => `<li>${i + 1}. ${L.name(f)}→${L.name(t)}</li>`).join('') : '<li>還沒有棋步。欄是 A 到 G，列是 1 到 7。</li>';
-  $('best').textContent = (S.best ? `自己走的最佳成績：剩 ${S.best} 顆。` : '') + (S.recs.length ? '點一筆紀錄，就能看過程和重播。' : '把大棋盤走到只剩一顆，就會記在這裡。');
+  $('replay').disabled = !g.m.length; $('replay').textContent = rerun ? tr('⏹ 停止', '⏹ Stop') : tr('▶ 重播', '▶ Replay');
+  $('moves').innerHTML = g.p ? g.m.slice(0, g.p).map(([f, t], i) => `<li>${i + 1}. ${L.name(f)}→${L.name(t)}</li>`).join('') : tr('<li>還沒有棋步。欄是 A 到 G，列是 1 到 7。</li>', '<li>No moves yet. Columns are A to G, rows are 1 to 7.</li>');
+  $('best').textContent = (S.best ? tr(`自己走的最佳成績：剩 ${S.best} 顆。`, `Your best without help: ${many(S.best)} left. `) : '') + (S.recs.length ? tr('點一筆紀錄，就能看過程和重播。', 'Tap a game to see its moves and replay it.') : tr('把大棋盤走到只剩一顆，就會記在這裡。', 'Get the big board down to one marble and it will be recorded here.'));
   renderLesson();
 }
 function renderLesson() {
@@ -273,14 +281,14 @@ function renderLesson() {
   lessonBoard.draw(u.sel, u.lands, id !== 'l4');
   $('tabs').innerHTML = IDS.map(q => `<button data-l="${q}" aria-pressed="${q === id}">${S.learned.includes(q) ? '✓ ' : ''}${LESSONS[q].tab.slice(2)}</button>`).join('');
   $('lstatus').className = 'status' + (won ? ' win' : '');
-  $('lstatus').textContent = won ? { l1: '學會了！這一招叫「直線三顆」。', l2: '太棒了！六顆＝兩條直線。', l3: '厲害！先變成會的，再用學過的招。', l4: '收尾成功！接著看整個大棋盤怎麼切。', l5: '六塊都清完了！換你在大棋盤上試試看。' }[id] :
-    u.note || (n === 1 ? '只剩一顆了，但它不在紅色虛線圈裡。退幾步再試試。' : K.stuck(L, b) ? '卡住了，沒關係。按「上一步」換個走法。' : `還有 ${n} 顆，最後一顆要停在紅色虛線圈。`);
+  $('lstatus').textContent = won ? { l1: tr('學會了！這一招叫「直線三顆」。', 'You got it! This trick is called the line of three.'), l2: tr('太棒了！六顆＝兩條直線。', 'Great! Six marbles = two lines.'), l3: tr('厲害！先變成會的，再用學過的招。', 'Nice! Turn it into something you know, then use the trick you learned.'), l4: tr('收尾成功！接著看整個大棋盤怎麼切。', 'Finished! Next, see how to split the whole board.'), l5: tr('六塊都清完了！換你在大棋盤上試試看。', 'All six chunks cleared! Now try the main board yourself.') }[id] :
+    u.note || (n === 1 ? tr('只剩一顆了，但它不在紅色虛線圈裡。退幾步再試試。', 'One left, but not in the red dashed ring. Undo a few moves and try again.') : K.stuck(L, b) ? tr('卡住了，沒關係。按「上一步」換個走法。', 'Stuck? No problem. Press Undo and try another way.') : tr(`還有 ${n} 顆，最後一顆要停在紅色虛線圈。`, `${n} left. The last one must stop in the red dashed ring.`));
   $('lundo').disabled = !g.p; $('lreset').disabled = !g.m.length; $('lhint').hidden = won || id === 'l5';
-  $('lnext').hidden = !won; $('lnext').textContent = id === 'l5' ? '回主棋盤挑戰' : '下一課';
+  $('lnext').hidden = !won; $('lnext').textContent = id === 'l5' ? tr('回主棋盤挑戰', 'Play the main board') : tr('下一課', 'Next lesson');
   $('guide').hidden = id !== 'l5';
   if (id === 'l5') {
     const k = onRoute(b), now = k < 0 ? -1 : ENDS.findIndex(e => k < e);
-    $('mods').innerHTML = MODS.map(([t, l], i) => `<li class="${i === now ? 'now' : ''}"><span class="chip" style="--c:${COLORS[i]}">${i + 1}</span><span>${t}</span><span>${k >= ENDS[i] ? '✓ 完成' : `同第 ${l} 課`}</span></li>`).join('');
+    $('mods').innerHTML = MODS.map(([t, l], i) => `<li class="${i === now ? 'now' : ''}"><span class="chip" style="--c:${COLORS[i]}">${i + 1}</span><span>${t}</span><span>${k >= ENDS[i] ? tr('✓ 完成', '✓ Done') : tr(`同第 ${l} 課`, `Lesson ${l}`)}</span></li>`).join('');
     $('step').disabled = $('chunk').disabled = won || !!demo;
   }
 }
@@ -289,12 +297,12 @@ function renderLog() {
   stopFilm(); film = null;
   $('recs').innerHTML = S.recs.map((r, i) => {
     const d = new Date(r.at), on = i === openRec;
-    return `<li><button class="rec" data-r="${i}" aria-expanded="${on}"><b>${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}</b><span>${r.mid ? '停在正中央' : '只剩一顆'}${r.h | 0 ? `，看了 ${r.h | 0} 步示範` : ''}</span><b>${on ? '收起 ▴' : '看過程 ▾'}</b></button>${on ? '<div id="film"></div>' : ''}</li>`;
+    return `<li><button class="rec" data-r="${i}" aria-expanded="${on}"><b>${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}</b><span>${r.mid ? tr('停在正中央', 'Finished in the centre') : tr('只剩一顆', 'One left')}${r.h | 0 ? tr(`，看了 ${r.h | 0} 步示範`, `, with ${r.h | 0} demo moves`) : ''}</span><b>${on ? tr('收起 ▴', 'Close ▴') : tr('看過程 ▾', 'See moves ▾')}</b></button>${on ? '<div id="film"></div>' : ''}</li>`;
   }).reverse().join('');
   const r = S.recs[openRec]; if (!r) return;
-  if (!r.m) { $('film').innerHTML = '<p>這筆是舊紀錄，當時沒有記下過程。</p>'; return; }
-  $('film').innerHTML = `<div><div id="fboard"></div><input id="fbar" type="range" min="0" max="${r.m.length}" aria-label="重播進度"><div class="tools"><button class="ic" data-f="0" aria-label="回到開局">⏮</button><button data-f="-">上一步</button><button id="fplay" class="main"></button><button data-f="+">下一步</button></div></div>
-    <div><h3 style="margin-top:0">遊戲過程</h3><p id="fnow"></p><ol id="fmoves">${r.m.map(([f, t], i) => `<li><button data-p="${i + 1}">${i + 1}. ${LV.main.name(f)}→${LV.main.name(t)}</button></li>`).join('')}</ol></div>`;
+  if (!r.m) { $('film').innerHTML = tr('<p>這筆是舊紀錄，當時沒有記下過程。</p>', '<p>This is an older record, saved without its moves.</p>'); return; }
+  $('film').innerHTML = `<div><div id="fboard"></div><input id="fbar" type="range" min="0" max="${r.m.length}" aria-label="${tr('重播進度', 'Replay position')}"><div class="tools"><button class="ic" data-f="0" aria-label="${tr('回到開局', 'Back to the start')}">⏮</button><button data-f="-">${tr('上一步', 'Back')}</button><button id="fplay" class="main"></button><button data-f="+">${tr('下一步', 'Next')}</button></div></div>
+    <div><h3 style="margin-top:0">${tr('遊戲過程', 'Moves')}</h3><p id="fnow"></p><ol id="fmoves">${r.m.map(([f, t], i) => `<li><button data-p="${i + 1}">${i + 1}. ${LV.main.name(f)}→${LV.main.name(t)}</button></li>`).join('')}</ol></div>`;
   film = { m: r.m, p: r.m.length, view: mount($('fboard'), 'main', () => {}) };
   $('fboard').querySelectorAll('.hole').forEach(h => { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.style.cursor = 'default'; });
   drawFilm();
@@ -304,8 +312,8 @@ let openRec = -1, film = null, reel = 0;
 function stopFilm() { clearInterval(reel); reel = 0; }
 function drawFilm() {
   film.view.draw(-1, [], false, film);
-  $('fbar').value = film.p; $('fplay').textContent = reel ? '⏸ 暫停' : '▶ 播放';
-  $('fnow').textContent = film.p ? `第 ${film.p} / ${film.m.length} 步，剩 ${32 - film.p} 顆。點棋步可以直接跳到那裡。` : '開局，32 顆。';
+  $('fbar').value = film.p; $('fplay').textContent = reel ? tr('⏸ 暫停', '⏸ Pause') : tr('▶ 播放', '▶ Play');
+  $('fnow').textContent = film.p ? tr(`第 ${film.p} / ${film.m.length} 步，剩 ${32 - film.p} 顆。點棋步可以直接跳到那裡。`, `Move ${film.p} of ${film.m.length}, ${many(32 - film.p)} left. Tap a move to jump to it.`) : tr('開局，32 顆。', 'Start, 32 marbles.');
   $('fmoves').querySelectorAll('button').forEach((b, i) => i + 1 === film.p ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
 }
 function seekFilm(p) { stopFilm(); film.p = Math.max(0, Math.min(film.m.length, p)); drawFilm(); }
@@ -349,8 +357,8 @@ $('lundo').onclick = () => seek(S.cur, S.G[S.cur].p - 1);
 $('lreset').onclick = () => { calm(); clear(ui.lesson); S.G[S.cur] = fresh(); store(); render(); };
 $('lhint').onclick = () => {
   const L = LV[S.cur], s = K.solve(L, board(S.cur)), u = ui.lesson; clear(u);
-  if (s) { [u.sel, u.lands] = [s[0][0], [s[0][1]]]; u.note = '試試浮起來的這顆，讓它跳到白點。'; }
-  else u.note = '從這裡走不到終點了。先按「上一步」，再看提示。';
+  if (s) { [u.sel, u.lands] = [s[0][0], [s[0][1]]]; u.note = tr('試試浮起來的這顆，讓它跳到白點。', 'Try the raised marble. Jump it to the white dot.'); }
+  else u.note = tr('從這裡走不到終點了。先按「上一步」，再看提示。', 'You cannot finish from here. Press Undo first, then ask for a hint.');
   render();
 };
 $('lnext').onclick = () => {
